@@ -9,6 +9,10 @@ plant screenshots or copy their identifiers into synthetic fixtures.
 
 ## Portable Windows review handoff (2026-12-04)
 
+The owner launcher uses `uv --system-certs` for dependency downloads following
+a work-PC `UnknownIssuer` failure fetching hatchling. This uses Windows trust
+without disabling TLS verification or changing global uv settings.
+
 Double-click **Create-Review-Zip.cmd** in the owner checkout to build the locked
 Windows runtime and snapshot the selected saved project into a private ZIP.
 Reviewers extract it and double-click **Start Review.cmd**; they need no Bash,

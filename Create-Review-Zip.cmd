@@ -11,7 +11,7 @@ if errorlevel 1 (
 )
 echo Creating a portable ZIP of the currently selected saved review project.
 echo This may take several minutes on the first build.
-uv run --project "%~dp0python-parser" --locked --group packaging python -B "%~dp0tools\review_package\build.py" --open-folder
+uv --system-certs run --project "%~dp0python-parser" --locked --group packaging python -B "%~dp0tools\review_package\build.py" --open-folder
 set "BUILD_RESULT=%ERRORLEVEL%"
 if not "%BUILD_RESULT%"=="0" pause
 endlocal & exit /b %BUILD_RESULT%

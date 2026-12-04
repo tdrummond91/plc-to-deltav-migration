@@ -21,6 +21,11 @@ build. The selected restored project is honored. Missing projects or broken
 selection pointers fail rather than exporting an empty fallback project.
 Existing ZIPs and earlier builds are retained.
 
+The build command uses Windows certificate trust for uv dependency downloads;
+TLS certificate verification stays enabled. If it still reports
+`invalid peer certificate: UnknownIssuer`, ask IT to check the certificate chain
+and approved trust configuration for PyPI access on that machine.
+
 ## Reviewer: open and return
 
 1. Right-click the ZIP and choose **Extract All** into a writable local folder.
