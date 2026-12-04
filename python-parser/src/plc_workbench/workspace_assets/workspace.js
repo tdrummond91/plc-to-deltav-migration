@@ -3124,7 +3124,7 @@
         body.append(
           node(
             "p",
-            "Saved reviews remain in the project database. This stops the local server; run bash ./open-workbench.sh to reopen saved work without another analysis.",
+            "Saved reviews remain in the project database. This stops the local server; double-click Start Review.cmd in a review package, or Open-Workbench.cmd in the original workspace folder, to reopen saved work.",
           ),
         ),
       async () => {

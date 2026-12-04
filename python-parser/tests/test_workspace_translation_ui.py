@@ -404,7 +404,7 @@ const root = new Element('section'); controller.show(root, source()); await tick
 assert.equal(status().textContent, 'Install the local French-to-English model.');
 assert.ok(byClass(root,'translation-caption').some(note=>note.title.includes('Install the local French-to-English model.')));
 assert.ok(byClass(root, 'translation-original')[0].textContent.includes('Fermer la vanne'));
-assert.ok(container.textContent.includes('bash ./setup-translation.sh'));
+assert.ok(container.textContent.includes('Reviewers do not need to install translation software'));
 assert.ok(container.textContent.includes('without an internet connection after setup'));
 assert.equal(prepare().disabled, true); assert.equal(mode().disabled, false);
 assert.equal(timers.size, 0);

@@ -64,14 +64,14 @@ def _manifest(model_dir: Path) -> dict:
 
 def availability(model_dir: Path = DEFAULT_MODEL_DIR) -> dict:
     """Cheap readiness check; the stable identity also makes old caches readable."""
-    result = {"available": False, "model_id": MODEL_ID, "message": "Run bash ./setup-translation.sh once, then reopen the workbench."}
+    result = {"available": False, "model_id": MODEL_ID, "message": "English preparation is not installed on this PC. Saved translations remain available; ask the project coordinator to prepare missing wording."}
     try:
         _manifest(Path(model_dir))
     except (OSError, ValueError, TypeError, KeyError):
         return result
     try:
         if any(importlib.util.find_spec(name) is None for name in ("ctranslate2", "sentencepiece")):
-            result["message"] = "The model is installed. Run bash ./setup-translation.sh to install the optional local translation packages."
+            result["message"] = "The model is present, but optional translation software is missing. Saved wording remains available; ask the project coordinator to complete setup."
             return result
     except (ImportError, ValueError):
         return result
@@ -126,7 +126,7 @@ class Engine:
             )
         except Exception:
             # Underlying exceptions can expose paths; source text is never logged.
-            raise RuntimeError("The local translation model could not be opened. Run bash ./setup-translation.sh and reopen the workbench.") from None
+            raise RuntimeError("The local translation model could not be opened. Ask the project coordinator to check the local translation setup, then reopen the workbench.") from None
 
     def identity(self) -> str:
         return MODEL_ID

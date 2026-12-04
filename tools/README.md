@@ -1,5 +1,11 @@
 # Inspection helpers
 
+`review_package/` contains the coordinator's Windows portable application build.
+Double-click `Create-Review-Zip.cmd` at the repository root to use it. It exports
+the selected saved project into a private ZIP with its own Windows runtime and
+click-to-start/return scripts. See the
+[review handoff guide](../public/docs/reviews/PORTABLE_REVIEW.md).
+
 Normal work-machine use starts with `bash ./run-work-check.sh` at the repository
 root. The application lives in [python-parser](../python-parser/README.md).
 

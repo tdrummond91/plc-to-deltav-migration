@@ -37,6 +37,17 @@ pull or push, and it does not install a background listener. **Close workspace**
 stops the review application. Original saved HTML remains available as supporting
 evidence.
 
+## Send a review to someone without development tools
+
+Save the intended project, stop the workspace, then double-click
+**Create-Review-Zip.cmd** in this folder. It builds a private Windows review ZIP
+and opens the output folder. The reviewer extracts it and double-clicks
+**Start Review.cmd**. After saving their corrections and stopping the workspace,
+they double-click **Create Return.cmd** and send back the new return ZIP.
+Reviewers need no Bash, Git or Python installation. See the
+[Windows review ZIP guide](public/docs/reviews/PORTABLE_REVIEW.md) for the short
+handoff steps and how to preserve the original and returned projects.
+
 ## Your usual work cycle
 
 Pull updated code yourself when needed, run the same script, then push the

@@ -7,6 +7,32 @@ the task and when he mentions new photos. Compare modification times so newly
 added examples are not missed. Inspect these local references; do not commit
 plant screenshots or copy their identifiers into synthetic fixtures.
 
+## Portable Windows review handoff (2026-12-04)
+
+Double-click **Create-Review-Zip.cmd** in the owner checkout to build the locked
+Windows runtime and snapshot the selected saved project into a private ZIP.
+Reviewers extract it and double-click **Start Review.cmd**; they need no Bash,
+Python installation or Git checkout. **Create Return.cmd** produces a new return
+ZIP containing saved decisions, source/analysis and history, with the original
+package/source/revision baseline. Existing translation caches are included;
+the optional model and unrelated private files are excluded.
+
+Review is sequential. Returns are separate project snapshots for inspection,
+not automatic merges or replacements. Save and stop before handing off. Missing
+projects, broken restore pointers and mismatched source baselines fail rather
+than silently creating or selecting a blank project. No parser rerun is needed.
+See [Windows review ZIP](docs/reviews/PORTABLE_REVIEW.md) for coordinator and
+reviewer steps, cache behavior and return limitations.
+
+Validation: 267 focused package, launcher, builder, storage, workspace and
+translation/UI tests pass (one expected Windows symlink-permission skip).
+An extracted Windows runtime with Python/uv/Git removed from PATH served all
+34 workspace assets, saved a synthetic review, retained it on reopening and
+created a return ZIP with that revision/history; the author database digest
+remained unchanged. A complete synthetic report and Field I/O API also loaded
+from the frozen application. Fresh browser visual inspection was unavailable
+because the browser access host was unavailable; no visual sign-off is claimed.
+
 ## Signal pagination and centered navigation (2026-10-28)
 
 Next/Previous signals, page-size changes and explicit filters return to the
